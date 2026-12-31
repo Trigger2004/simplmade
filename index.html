@@ -178,26 +178,23 @@ section { position: relative; }
 .seg button[aria-selected="true"] { background: var(--ink); color: var(--bg); box-shadow: 0 6px 18px rgba(23,20,15,.25); }
 .price-card { position: relative; margin-top: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 28px; padding: 2.2rem 1.5rem 1.75rem; text-align: center; overflow: hidden; }
 .price-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, var(--gold), var(--gold2)); }
-.price-badge { display: inline-block; font-size: .52rem; font-weight: 800; letter-spacing: .22em; background: var(--gold); color: var(--ink); padding: 4px 12px; border-radius: 30px; margin-bottom: .8rem; visibility: hidden; }
-.price-badge.show { visibility: visible; }
-.price-guests { font-size: .66rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--grey); }
+.price-from { font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; letter-spacing: .06em; line-height: 1.1; color: var(--ink); }
 .price-num { font-family: 'Bebas Neue', sans-serif; font-size: 6.2rem; line-height: 1; color: var(--gold); margin: .2rem 0; letter-spacing: .02em; }
 .price-num sup { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 1.7rem; vertical-align: top; position: relative; top: .55rem; margin-right: 2px; }
-.price-est { font-size: .58rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-dark); margin-top: -.15rem; }
-.price-desc { font-size: .86rem; color: #4A4638; line-height: 1.75; margin: .5rem auto 1.5rem; max-width: 30ch; min-height: 3.6em; transition: opacity .25s; }
-.fade-swap { animation: swap .45s var(--ease); }
+.price-desc { font-size: .86rem; color: #4A4638; line-height: 1.75; margin: .5rem auto 1.5rem; max-width: 34ch; }
+.price-desc strong { color: var(--ink); }
+.price-phone { font-size: .74rem; font-weight: 600; letter-spacing: .08em; color: var(--grey); margin-top: .9rem; }
+.areas { margin-top: 2.4rem; }
+.areas-title { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 2.3rem; letter-spacing: .03em; line-height: 1; margin-bottom: 1rem; }
+.areas-grid { display: grid; gap: 12px; }
+.area { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.area h4 { font-size: .68rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: .9rem; display: flex; align-items: center; gap: 8px; }
+.area .chips span { font-size: .72rem; letter-spacing: .03em; padding: 7px 13px; color: var(--ink); }
+.areas-note { font-size: .82rem; color: #4A4638; line-height: 1.7; margin-top: 1rem; }
 @keyframes swap { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .perks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .perk { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: .85rem .9rem; font-size: .72rem; font-weight: 600; line-height: 1.3; }
 .perk i { color: var(--gold-dark); font-size: .95rem; width: 20px; text-align: center; flex-shrink: 0; }
-.info-card { margin-top: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem 1.25rem; }
-.info-card h3 { font-size: .64rem; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: .85rem; display: flex; align-items: center; gap: 8px; }
-.zone { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: .7rem 0; border-top: 1px solid var(--line); font-size: .78rem; }
-.zone:first-of-type { border-top: 0; }
-.zone span { color: #4A4638; }
-.zone b { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 1.3rem; letter-spacing: .04em; color: var(--ink); white-space: nowrap; }
-.info-card p { font-size: .8rem; color: #4A4638; line-height: 1.7; }
-.info-card p strong { color: var(--ink); }
 
 /* ---------- menu ---------- */
 .drinks { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
@@ -434,40 +431,41 @@ footer { background: var(--ink); color: var(--bg); text-align: center; padding: 
 <section id="pricing" class="alt">
   <div class="wrap">
     <p class="eyebrow reveal">Book an Event</p>
-    <h2 class="sec-title reveal">Pick Your Size.</h2>
-    <p class="lede reveal">These are <strong>starting prices, not exact</strong> — every event is a little different (date, venue, guest count), so your final quote may land a bit higher or lower. Smaller budget or a weird venue? <strong>Reach out anyway.</strong></p>
+    <h2 class="sec-title reveal">Simple Pricing.</h2>
+    <p class="lede reveal">One flat price for your whole event, <strong>not per person</strong>. Send us your date, venue, and guest count, and we'll text you back a quote.</p>
 
-    <div class="seg reveal" role="tablist" aria-label="Guest count">
-      <button role="tab" aria-selected="false" data-tier="75">~75<small>guests</small></button>
-      <button role="tab" aria-selected="true" data-tier="150">~150<small>guests</small></button>
-      <button role="tab" aria-selected="false" data-tier="300">~300<small>guests</small></button>
+    <div class="p-grid">
+      <div class="price-card reveal">
+        <div class="price-from">Packages start at</div>
+        <div class="price-num"><sup>$</sup>450</div>
+        <p class="price-desc">Your quote depends on your date, location, and guest count. Smaller budget? <strong>Reach out anyway.</strong></p>
+        <a href="sms:2084275612?&amp;body=Hi%20Parker%21%20I%27d%20like%20a%20quote%20for%20a%20DRTY%20Soda%20bar.%0ADate%3A%20%0AVenue%20or%20city%3A%20%0AGuest%20count%3A%20" class="btn gold block" id="priceCta"><i class="fa-solid fa-comment-dots"></i> Text for a Quote</a>
+        <div class="price-phone">208-427-5612</div>
+      </div>
+
+      <div class="perks">
+        <div class="perk reveal"><i class="fa-regular fa-clock"></i>3 hours of service</div>
+        <div class="perk reveal" style="--d:.05s"><i class="fa-solid fa-user-group"></i>2 live bartenders</div>
+        <div class="perk reveal" style="--d:.1s"><i class="fa-solid fa-infinity"></i>Unlimited drinks, 8+ flavors</div>
+        <div class="perk reveal" style="--d:.15s"><i class="fa-solid fa-store"></i>Full bar setup included</div>
+        <div class="perk reveal" style="--d:.2s"><i class="fa-solid fa-broom"></i>Setup &amp; teardown</div>
+        <div class="perk reveal" style="--d:.25s"><i class="fa-solid fa-leaf"></i>Diet options</div>
+      </div>
     </div>
 
-    <div class="price-card reveal" id="priceCard">
-      <div class="price-badge show" id="priceBadge">MOST POPULAR</div>
-      <div class="price-guests" id="priceGuests">~150 Guests</div>
-      <div class="price-num" id="priceNum"><sup>$</sup><span id="priceVal">750</span></div>
-      <div class="price-est">Estimated price</div>
-      <p class="price-desc" id="priceDesc">Our most popular package — the sweet spot for standard wedding receptions and larger parties.</p>
-      <a href="sms:2084275612" class="btn gold block" id="priceCta">Check Availability</a>
-    </div>
-
-    <div class="perks">
-      <div class="perk reveal"><i class="fa-regular fa-clock"></i>3 hours of service</div>
-      <div class="perk reveal" style="--d:.05s"><i class="fa-solid fa-user-group"></i>2 live bartenders</div>
-      <div class="perk reveal" style="--d:.1s"><i class="fa-solid fa-infinity"></i>Unlimited drinks, 8+ flavors</div>
-      <div class="perk reveal" style="--d:.15s"><i class="fa-solid fa-store"></i>Full bar setup included</div>
-      <div class="perk reveal" style="--d:.2s"><i class="fa-solid fa-broom"></i>Setup &amp; teardown</div>
-      <div class="perk reveal" style="--d:.25s"><i class="fa-solid fa-leaf"></i>Diet options</div>
-    </div>
-
-    <div class="info-card reveal">
-      <h3><i class="fa-solid fa-route"></i> Where We Go</h3>
-      <div class="zone"><span>Rexburg &amp; Sugar City</span><b>Included</b></div>
-      <div class="zone"><span>Idaho Falls · Rigby · St. Anthony</span><b>+$50</b></div>
-      <div class="zone"><span>Pocatello · Driggs · Blackfoot</span><b>+$125</b></div>
-      <div class="zone"><span>Northern Utah &amp; Preston</span><b>Custom quote</b></div>
-      <div class="zone"><span>Farther out</span><b>Custom quote</b></div>
+    <div class="areas reveal" id="areas">
+      <h3 class="areas-title">Where We Go</h3>
+      <div class="areas-grid">
+        <div class="area">
+          <h4><i class="fa-solid fa-location-dot"></i> Southeast Idaho</h4>
+          <div class="chips"><span>Rexburg</span><span>Sugar City</span><span>St. Anthony</span><span>Rigby</span><span>Idaho Falls</span><span>Driggs</span><span>Blackfoot</span><span>Pocatello</span><span>Preston</span></div>
+        </div>
+        <div class="area">
+          <h4><i class="fa-solid fa-location-dot"></i> Northern Utah</h4>
+          <div class="chips"><span>Logan</span><span>Tremonton</span><span>Brigham City</span></div>
+        </div>
+      </div>
+      <p class="areas-note">Don't see your town? Text us your venue and we'll let you know.</p>
     </div>
   </div>
 </section>
@@ -727,10 +725,10 @@ footer { background: var(--ink); color: var(--bg); text-align: center; padding: 
     <p class="eyebrow reveal">Quick Answers</p>
     <h2 class="sec-title reveal">Good To Know.</h2>
     <details class="reveal"><summary>How do I book?</summary><p>Text Parker with your date, venue, and rough guest count. We send a simple contract and a payment link for the 25% deposit — your date is held as soon as the deposit clears. Payment is often through Venmo.</p></details>
-    <details class="reveal"><summary>What's included in the price?</summary><p>Prices shown are starting estimates — your final quote depends on your date, venue, and guest count. Here's what it covers: the full bar setup, two live bartenders, 3 hours of unlimited hand-mixed drinks, setup, and teardown. No hidden bar fee.</p></details>
-    <details class="reveal"><summary>Do you travel?</summary><p>Yes! Rexburg and Sugar City are included. Idaho Falls, Rigby, and St. Anthony are +$50; Pocatello, Driggs, and Blackfoot are +$125. We also serve Northern Utah and the Preston area, including Logan, Tremonton, and Brigham City. For those, or anywhere farther out, send us your venue and we'll get you a quote.</p></details>
+    <details class="reveal"><summary>What's included in the price?</summary><p>The full bar setup, two live bartenders, 3 hours of unlimited hand-mixed drinks, setup, and teardown. Packages start at $450, and it's one flat price instead of a per-person charge. Your final quote depends on your date, location, and guest count.</p></details>
+    <details class="reveal"><summary>Do you travel?</summary><p>Yes! We cover Southeast Idaho, from Rexburg and Idaho Falls down to Pocatello and Preston, plus Northern Utah, including Logan, Tremonton, and Brigham City. Farther out? Send us your venue and we'll get you a quote.</p></details>
     <details class="reveal"><summary>Allergies &amp; diet options?</summary><p>Our drinks contain dairy and coconut, so please tell us about any allergies when you book. Many drinks have a diet version too.</p></details>
-    <details class="reveal"><summary>Can you do a smaller event?</summary><p>Absolutely. Our prices are starting estimates, and smaller budgets are welcome — reach out and we'll figure it out.</p></details>
+    <details class="reveal"><summary>Can you do a smaller event?</summary><p>Absolutely. Smaller events and budgets are welcome. Reach out and we'll figure it out.</p></details>
   </div>
 </section>
 
@@ -739,7 +737,7 @@ footer { background: var(--ink); color: var(--bg); text-align: center; padding: 
   <div class="wrap">
     <p class="eyebrow reveal">Let's Talk</p>
     <h2 class="sec-title reveal">Let's Make It<br>A Party.</h2>
-    <p class="lede reveal">No complicated forms. Reach out directly to check your date, adjust pricing, or lock it in — whatever's easiest.</p>
+    <p class="lede reveal">No complicated forms. Reach out directly to check your date, get a quote, or lock it in — whatever's easiest.</p>
     <div class="contact-methods" id="contact-hub">
       <a href="sms:2084275612" class="contact-btn primary reveal"><i class="fa-solid fa-comment-dots"></i><span><span class="btn-title">Text Parker</span><span class="btn-sub">Fastest response</span></span></a>
       <a href="https://instagram.com/drty.soda" target="_blank" rel="noopener" class="contact-btn reveal" style="--d:.08s"><i class="fa-brands fa-instagram"></i><span><span class="btn-title">Instagram DM</span><span class="btn-sub">@drty.soda</span></span></a>
@@ -817,31 +815,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }, { threshold: 0.6 }).observe($('#stats'));
 
-  /* ---- pricing tabs ---- */
-  var tiers = {
-    '75':  { price: 450,  guests: '~75 Guests',  badge: false, desc: 'Our foundational package — ideal for intimate weddings, bridal showers, and smaller gatherings.' },
-    '150': { price: 750,  guests: '~150 Guests', badge: true,  desc: 'Our most popular package — the sweet spot for standard wedding receptions and larger parties.' },
-    '300': { price: 1250, guests: '~300 Guests', badge: false, desc: 'Built for big celebrations — full receptions, festivals, and large corporate events.' }
-  };
-  var priceVal = $('#priceVal'), shown = 750, anim;
-  function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
-  function setTier(key, userAction) {
-    var t = tiers[key];
-    $$('[data-tier]').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tier === key ? 'true' : 'false'); });
-    $('#priceGuests').textContent = t.guests;
-    $('#priceBadge').classList.toggle('show', t.badge);
-    var d = $('#priceDesc'); d.textContent = t.desc;
-    [d, $('#priceGuests')].forEach(function (el) { el.classList.remove('fade-swap'); void el.offsetWidth; el.classList.add('fade-swap'); });
-    var from = shown, to = t.price, t0 = null; cancelAnimationFrame(anim);
-    if (reduce) { priceVal.textContent = fmt(to); shown = to; }
-    else (function step(ts) { t0 = t0 || ts; var p = Math.min(1, (ts - t0) / 550), v = from + (to - from) * (1 - Math.pow(1 - p, 3)); priceVal.textContent = fmt(v); shown = v; if (p < 1) anim = requestAnimationFrame(step); })(performance.now());
-    $('#priceCta').href = 'sms:2084275612?&body=' + encodeURIComponent('Hi Parker! I’m interested in a DRTY Soda bar for about ' + key + ' guests. Is my date available?');
-    $('#priceCta').dataset.guests = t.guests; $('#priceCta').dataset.price = '$' + t.price;
-    if (userAction) track('pricing_tier_select', { tier_guests: t.guests, tier_price: '$' + t.price, event_category: 'engagement' });
-  }
-  $$('[data-tier]').forEach(function (b) { b.addEventListener('click', function () { setTier(b.dataset.tier, true); }); });
-  setTier('150', false);
-  $('#priceCta').addEventListener('click', function () { track('pricing_tier_click', { tier_guests: this.dataset.guests, tier_price: this.dataset.price, event_category: 'conversion' }); });
+  /* ---- quote button ---- */
+  $('#priceCta').addEventListener('click', function () { track('pricing_tier_click', { tier_guests: 'any', tier_price: 'from $450', event_category: 'conversion' }); });
 
   /* ---- menu tabs ---- */
   $$('[data-menu]').forEach(function (b) {
