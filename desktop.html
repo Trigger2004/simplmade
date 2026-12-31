@@ -233,6 +233,7 @@ section { position: relative; }
 .g-badge { width: 16px; height: 16px; }
 .reviews-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 20px 14px; margin: 0 -20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .reviews-grid::-webkit-scrollbar { display: none; }
+.reviews-more { display: none; }
 .review-card { flex: 0 0 82%; max-width: 360px; scroll-snap-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.3rem; display: flex; flex-direction: column; gap: .9rem; }
 .review-stars { color: #F2B01E; font-size: .8rem; letter-spacing: 2px; }
 .review-text { font-size: .86rem; line-height: 1.75; color: #3A3629; flex: 1; }
@@ -372,6 +373,8 @@ footer { background: var(--ink); color: var(--bg); text-align: center; padding: 
   #reviews .wrap { padding-bottom: 4rem; }
   .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; overflow: visible; margin: 0; padding: 4px 0 14px; }
   .review-card { flex: none; max-width: none; }
+  .reviews-grid:not(.all) .review-card:nth-child(n+7) { display: none; }
+  .reviews-more { display: flex; justify-content: center; margin: 1.6rem 0 1.4rem; }
   .carousel-dots { display: none; }
 
   /* faq: centered column */
@@ -575,7 +578,7 @@ footer { background: var(--ink); color: var(--bg); text-align: center; padding: 
       <div class="drink" style="--i:3"><h4>Summer Fling</h4><div class="chips"><span>Sprite</span><span>Strawberry</span><span>Fresh Lime</span><span>Coconut Cream</span></div></div>
       <div class="drink" style="--i:4"><h4>Midnight</h4><div class="chips"><span>Coke</span><span>Raspberry</span><span>Vanilla</span><span>Half &amp; Half</span><span class="diet">Diet available</span></div></div>
       <div class="drink" style="--i:5"><h4>Aloha</h4><div class="chips"><span>Mtn Dew</span><span>Peach</span><span>Coconut</span><span>Fresh Lime</span><span class="diet">Diet available</span></div></div>
-      <div class="drink" style="--i:6"><h4>Root Beer Float</h4><div class="chips"><span>Root Beer</span><span>Vanilla</span><span>Half &amp; Half</span><span class="diet">Diet available</span></div></div>
+      <div class="drink" style="--i:6"><h4>Root Beer Float</h4><div class="chips"><span>Root Beer</span><span>Vanilla</span><span>Half &amp; Half</span></div></div>
     </div>
 
     <p class="menu-note"><strong>All drinks hand-mixed to order</strong> and unlimited for the whole booking. We serve a lineup of these at each event — ask which flavors we'll have for yours.</p>
@@ -794,6 +797,7 @@ footer { background: var(--ink); color: var(--bg); text-align: center; padding: 
 
     </div>
     <div class="carousel-dots" id="carouselDots"></div>
+    <div class="reviews-more"><button type="button" class="btn ghost" id="reviewsMore" aria-expanded="false" aria-controls="reviewsCarousel">See all 15 reviews</button></div>
     <div class="reviews-cta"><a href="https://g.page/r/CQ68fojWSA1yEBM/review" target="_blank" rel="noopener"><i class="fa-brands fa-google"></i> Leave a Review on Google</a></div>
   </div>
 </section>
@@ -931,6 +935,13 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   /* ---- reviews dots ---- */
+  var more = $('#reviewsMore');
+  if (more) more.addEventListener('click', function () {
+    var open = $('#reviewsCarousel').classList.toggle('all');
+    more.setAttribute('aria-expanded', open ? 'true' : 'false');
+    more.textContent = open ? 'Show fewer' : 'See all ' + $$('.review-card').length + ' reviews';
+    if (!open) $('#reviews').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
   var car = $('#reviewsCarousel'), dots = $('#carouselDots'), cards = $$('.review-card', car);
   cards.forEach(function (c, i) {
     var d = document.createElement('div'); d.className = 'carousel-dot' + (i ? '' : ' active');
